@@ -299,6 +299,7 @@
   #rlc-app .rlc-placeholder { display: none; }
   #rlc-app .rlc-item:not([class*="rlc-is-"]) .rlc-result { display: none; }
   #rlc-app .rlc-total-num { font-size: 22px; }
+  #rlc-app .rlc-plans { grid-template-columns: 1fr; }
   #rlc-app .rlc-title { white-space: normal; }
   #rlc-app .rlc-btn { white-space: normal; }
   #rlc-app .rlc-form-wrap { padding: 16px 12px; }
