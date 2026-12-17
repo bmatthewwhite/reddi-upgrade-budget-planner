@@ -128,11 +128,7 @@
           '<input type="range" id="rlc-quality" class="rlc-range" min="0" max="' + (QUALITY.length - 1) + '" step="1" value="' + DEFAULT_QUALITY + '">' +
           '<div class="rlc-range-ticks" aria-hidden="true">' + QUALITY.map(function (q) { return '<span>' + esc(q.label) + '</span>'; }).join("") + '</div>' +
         '</div>' +
-        '<div class="rlc-opt">' +
-          '<label class="rlc-opt-label" for="rlc-down">Down Payment</label>' +
-          '<div class="rlc-money"><span class="rlc-money-sign">$</span><input type="number" id="rlc-down" min="0" step="100" inputmode="numeric" placeholder="0"></div>' +
-        '</div>' +
-        '<p class="rlc-opt-note">Home size and quality adjust the price ranges. The typical Wichita-area home is about ' + SQFT.typical.toLocaleString("en-US") + ' sq ft. Your down payment lowers the financing amounts below.</p>' +
+        '<p class="rlc-opt-note">Home size and quality adjust the price ranges. The typical Wichita-area home is about ' + SQFT.typical.toLocaleString("en-US") + ' sq ft.</p>' +
       '</div>' +
       '<div class="rlc-head" aria-hidden="true">' +
         '<span>Item</span><span>System Age</span><span>Typical Lifespan</span><span>Your Home</span>' +
@@ -157,8 +153,13 @@
           '<span class="rlc-choice"><input type="radio" id="rlc-fin-near" name="rlc-amount" value="near" checked><span class="rlc-choice-btn">Everything nearing or past end of life</span></span>' +
           '<span class="rlc-choice"><input type="radio" id="rlc-fin-past" name="rlc-amount" value="past"><span class="rlc-choice-btn">Only what’s past end of life</span></span>' +
         '</div>' +
+        '<div class="rlc-down-wrap">' +
+          '<label class="rlc-choices-label" for="rlc-down">Down Payment</label>' +
+          '<div class="rlc-money"><span class="rlc-money-sign">$</span><input type="number" id="rlc-down" min="0" step="100" inputmode="numeric" placeholder="0"></div>' +
+          '<div class="rlc-down-hint">Optional. Lowers the amount financed and the monthly payments below.</div>' +
+        '</div>' +
         '<div class="rlc-fin-amount">Estimated amount: <b data-out="finAmount">$0</b>' +
-        '<span class="rlc-fin-down" hidden> &nbsp;&minus; <span data-out="downAmt">$0</span> down = <b data-out="finNet">$0</b> to finance</span></div>' +
+        '<div class="rlc-fin-down" hidden>After <span data-out="downAmt">$0</span> down: <b data-out="finNet">$0</b> to finance</div></div>' +
         '<div class="rlc-plans"></div>' +
         '<div class="rlc-note">Example payments based on the estimated ranges above. Your actual amount comes from your estimate, and rates, terms and approval depend on credit. <a href="' + esc(FINANCE_LINK) + '">See financing details</a>.</div>' +
       '</div>' +

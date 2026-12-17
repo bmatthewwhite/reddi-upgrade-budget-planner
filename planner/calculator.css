@@ -94,7 +94,7 @@
 
 /* Options */
 #rlc-app .rlc-options {
-  display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; gap: 18px 24px; align-items: start;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; align-items: start;
   background: #fff; border: 1px solid var(--rlc-line); border-radius: 10px;
   padding: 18px 20px; margin-bottom: 16px;
 }
@@ -122,7 +122,7 @@
 #rlc-app .rlc-money input::-webkit-outer-spin-button,
 #rlc-app .rlc-money input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 #rlc-app .rlc-money input:focus { outline: none; border-color: var(--rlc-red); }
-#rlc-app .rlc-fin-down { color: var(--rlc-ink); }
+#rlc-app .rlc-fin-down { display: block; margin-top: 6px; color: var(--rlc-ink); }
 #rlc-app .rlc-fin-down[hidden] { display: none; }
 
 #rlc-app .rlc-head, #rlc-app .rlc-item {
@@ -235,7 +235,10 @@
 #rlc-app .rlc-choice input:checked + .rlc-choice-btn { border-color: var(--rlc-red); color: var(--rlc-red); }
 #rlc-app .rlc-choice input:focus-visible + .rlc-choice-btn { outline: 2px solid var(--rlc-red); outline-offset: 2px; }
 
-#rlc-app .rlc-fin-amount { font-size: 15px; margin-bottom: 14px; }
+#rlc-app .rlc-down-wrap { max-width: 280px; margin: 0 0 22px; padding-top: 4px; }
+#rlc-app .rlc-down-wrap .rlc-choices-label { display: block; margin-bottom: 8px; }
+#rlc-app .rlc-down-hint { font-size: 13px; color: var(--rlc-muted); margin-top: 6px; line-height: 1.4; }
+#rlc-app .rlc-fin-amount { font-size: 15px; margin-bottom: 16px; padding-top: 16px; border-top: 1px solid var(--rlc-line); }
 #rlc-app .rlc-fin-amount b { font-size: 20px; font-weight: 800; }
 #rlc-app .rlc-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 #rlc-app .rlc-plan { background: var(--rlc-gray); border-radius: 15px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -286,6 +289,7 @@
   #rlc-app .rlc-panel, #rlc-app .rlc-finance, #rlc-app .rlc-cta { padding: 16px 12px; }
   #rlc-app .rlc-head { display: none; }
   #rlc-app .rlc-options { grid-template-columns: 1fr; padding: 14px; }
+  #rlc-app .rlc-down-wrap { max-width: none; }
   #rlc-app .rlc-item {
     grid-template-columns: 1fr 100px;
     grid-template-areas: "name age" "life age" "result result";
