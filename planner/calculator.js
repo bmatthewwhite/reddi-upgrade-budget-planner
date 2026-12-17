@@ -27,9 +27,7 @@
     { id: "roof",    name: "Roof (asphalt shingle)",            life: [20, 30], cost: [8000, 18000],  size: 2 },
     { id: "siding",  name: "Siding (vinyl)",                    life: [20, 40], cost: [9000, 20000],  size: 2 },
     { id: "windows", name: "Windows (vinyl)",                   life: [20, 40], cost: [6000, 16000],  size: 2 },
-    { id: "fence",   name: "Wood Privacy Fence (about 175 ft)", life: [15, 20], cost: [4375, 9625],   size: 0 },
-    { id: "pixel",   name: "Pixel",                             life: [12, 19], cost: [35000, 75000], size: 0 },
-    { id: "olive",   name: "Olive",                             life: [12, 19], cost: [35000, 75000], size: 0 }
+    { id: "fence",   name: "Wood Privacy Fence (about 175 ft)", life: [15, 20], cost: [4375, 9625],   size: 0 }
   ];
 
   /* Home Size slider, in square feet. Prices above are for a TYPICAL
