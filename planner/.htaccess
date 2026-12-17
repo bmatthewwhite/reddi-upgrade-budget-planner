@@ -1,0 +1,11 @@
+# Upgrade Budget Planner
+# loader.js must never be cached, so visitors always get the newest version.
+<IfModule mod_headers.c>
+  <Files "loader.js">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </Files>
+</IfModule>
+# Never serve the deploy tool's tracking file.
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>

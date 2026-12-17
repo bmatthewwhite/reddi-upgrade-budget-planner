@@ -1,0 +1,47 @@
+name: Deploy planner
+
+# main    -> live:    reddi.com/home-systems-calculator/
+# staging -> staging: reddi.com/home-systems-calculator/staging/
+# Folders are relative to the FTP account's home folder. With an FTP account
+# whose home is public_html/home-systems-calculator, the defaults below work.
+on:
+  push:
+    branches: [main, staging]
+    paths: ["planner/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Check FTP settings
+        if: env.HAS_FTP != 'true'
+        run: echo "::warning::FTP secrets are not set yet (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD). Skipping upload."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+
+      - name: Stamp build number into loader.js
+        if: env.HAS_FTP == 'true'
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::8}/" planner/loader.js
+
+      - name: Upload to server
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./planner/
+          server-dir: ${{ github.ref_name == 'main' && (vars.FTP_DIR_LIVE || './') || (vars.FTP_DIR_STAGING || './staging/') }}
+          exclude: |
+            **/.git*
+            **/.git*/**
