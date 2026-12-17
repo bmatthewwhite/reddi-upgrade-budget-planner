@@ -35,19 +35,18 @@ clear its cache after big changes.
 
 ## One-time server setup
 
-1. **cPanel → FTP Accounts → Add FTP Account**
-   - Log in: e.g. `planner-deploy`
-   - Directory: `public_html/home-systems-calculator`
-   - Strong password (keep it; you'll paste it into GitHub once)
+1. **FTP account:** `brandonw@reddi.com` (home folder `/home/reddi`). Files upload to
+   `public_html/home-systems-calculator/` and `.../staging/`.
 2. **GitHub → this repo → Settings → Secrets and variables → Actions**
    - *Secrets* tab → **New repository secret**, add:
      - `FTP_SERVER`: e.g. `ftp.reddi.com` or the server's IP
-     - `FTP_USERNAME`: the full FTP login, e.g. `planner-deploy@reddi.com`
+     - `FTP_USERNAME`: `brandonw@reddi.com`
      - `FTP_PASSWORD`: its password
    - *Variables* tab (only if needed):
      - `FTP_PROTOCOL`: `ftps` (default) or `ftp` if FTPS fails
      - `FTP_PORT`: `21` (default)
-     - `FTP_DIR_LIVE` / `FTP_DIR_STAGING`: defaults `./` and `./staging/`
+     - `FTP_DIR_LIVE` / `FTP_DIR_STAGING`: defaults `public_html/home-systems-calculator/`
+       and `public_html/home-systems-calculator/staging/`
 3. **Actions tab → Deploy planner → Run workflow** (pick `main`, then `staging`).
 
 ## If a deploy fails
