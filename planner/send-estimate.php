@@ -28,6 +28,8 @@ $BACKUP_FILE = 'auto';   // 'auto' = one level above public_html
 $WP_ROOT = '';
 for ($d = dirname(__DIR__), $i = 0; $i < 4; $i++, $d = dirname($d)) {
     if (file_exists($d . '/wp-load.php')) { $WP_ROOT = $d; break; }
+    // Also works if this folder sits outside public_html and is linked in.
+    if (file_exists($d . '/public_html/wp-load.php')) { $WP_ROOT = $d . '/public_html'; break; }
 }
 if ($BACKUP_FILE === 'auto') {
     $BACKUP_FILE = $WP_ROOT ? dirname($WP_ROOT) . '/upgrade-planner-requests.csv' : '';

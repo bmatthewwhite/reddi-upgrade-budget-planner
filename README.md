@@ -35,8 +35,8 @@ clear its cache after big changes.
 
 ## One-time server setup
 
-1. **FTP account:** `brandonw@reddi.com` (home folder `/home/reddi`). Files upload to
-   `public_html/home-systems-calculator/` and `.../staging/`.
+1. **FTP account:** `brandonw@reddi.com`, with its Directory set to
+   `public_html/home-systems-calculator`. Files upload to that folder and its `staging/` subfolder.
 2. **GitHub → this repo → Settings → Secrets and variables → Actions**
    - *Secrets* tab → **New repository secret**, add:
      - `FTP_SERVER`: e.g. `ftp.reddi.com` or the server's IP
@@ -45,8 +45,7 @@ clear its cache after big changes.
    - *Variables* tab (only if needed):
      - `FTP_PROTOCOL`: `ftps` (default) or `ftp` if FTPS fails
      - `FTP_PORT`: `21` (default)
-     - `FTP_DIR_LIVE` / `FTP_DIR_STAGING`: defaults `public_html/home-systems-calculator/`
-       and `public_html/home-systems-calculator/staging/`
+     - `FTP_DIR_LIVE` / `FTP_DIR_STAGING`: defaults `./` and `./staging/`
 3. **Actions tab → Deploy planner → Run workflow** (pick `main`, then `staging`).
 
 ## If a deploy fails

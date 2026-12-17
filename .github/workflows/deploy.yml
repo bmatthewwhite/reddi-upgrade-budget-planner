@@ -2,8 +2,9 @@ name: Deploy planner
 
 # main    -> live:    reddi.com/home-systems-calculator/
 # staging -> staging: reddi.com/home-systems-calculator/staging/
-# Folders are relative to the FTP account's home folder (/home/reddi for
-# brandonw@reddi.com). Override with repo variables FTP_DIR_LIVE / FTP_DIR_STAGING.
+# Folders are relative to the FTP account's home folder, which must be
+# /home/reddi/public_html/home-systems-calculator. Override with repo
+# variables FTP_DIR_LIVE / FTP_DIR_STAGING if that ever changes.
 on:
   push:
     branches: [main, staging]
@@ -41,7 +42,7 @@ jobs:
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           port: ${{ vars.FTP_PORT || 21 }}
           local-dir: ./planner/
-          server-dir: ${{ github.ref_name == 'main' && (vars.FTP_DIR_LIVE || 'public_html/home-systems-calculator/') || (vars.FTP_DIR_STAGING || 'public_html/home-systems-calculator/staging/') }}
+          server-dir: ${{ github.ref_name == 'main' && (vars.FTP_DIR_LIVE || './') || (vars.FTP_DIR_STAGING || './staging/') }}
           exclude: |
             **/.git*
             **/.git*/**
